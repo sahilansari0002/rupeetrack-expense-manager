@@ -48,6 +48,7 @@ const ExpenseChart: React.FC<ExpenseChartProps> = ({ type, period = 'month' }) =
     const monthlyTotals = getTotalExpensesByMonth();
     
     return Object.entries(monthlyTotals)
+      .sort(([a],[b]) => a.localeCompare(b))
       .map(([month, amount]) => {
         // Format month for display (e.g., "2023-01" to "Jan")
         const [year, monthNum] = month.split('-');

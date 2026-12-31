@@ -14,14 +14,12 @@ import Onboarding from './pages/Onboarding';
 
 // Components
 import BottomNavigation from './components/BottomNavigation';
-import SplashScreen from './components/SplashScreen';
 
 // Store
 import { useThemeStore } from './store/themeStore';
 
 function App() {
   const location = useLocation();
-  const [showSplash, setShowSplash] = useState(true);
   const { theme, initTheme } = useThemeStore();
   const [isFirstVisit, setIsFirstVisit] = useState(false);
 
@@ -36,12 +34,6 @@ function App() {
       localStorage.setItem('hasVisitedBefore', 'true');
     }
     
-    // Show splash screen for 2 seconds
-    const timer = setTimeout(() => {
-      setShowSplash(false);
-    }, 2000);
-    
-    return () => clearTimeout(timer);
   }, [initTheme]);
 
   // Apply theme class to document
@@ -60,9 +52,6 @@ function App() {
     }
   }, []);
 
-  if (showSplash) {
-    return <SplashScreen />;
-  }
 
   if (isFirstVisit) {
     return <Onboarding onComplete={() => setIsFirstVisit(false)} />;
@@ -71,7 +60,7 @@ function App() {
   const showBottomNav = !['/onboarding'].includes(location.pathname);
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+    <div className="ledger min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Dashboard />} />
