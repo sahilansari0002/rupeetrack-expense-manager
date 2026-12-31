@@ -96,7 +96,7 @@ const Dashboard: React.FC = () => {
             </Link>
 
             <Link
-              to="/budget"
+              to="/add?type=income"
               className="card flex flex-col items-center justify-center py-4"
             >
               <div className="p-2 bg-green-100 dark:bg-green-900 rounded-full mb-2">

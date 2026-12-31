@@ -334,3 +334,250 @@ a.card:hover {
     grid-row: 2 / span 2;
   }
 }
+
+body {
+  --glass: #ffffffb8;
+  --rim: #ffffffed;
+  --accent: #293faa;
+  --tint: #556cf314;
+  background:
+    radial-gradient(ellipse at 10% 20%, #c5dafa, transparent 52%),
+    radial-gradient(ellipse at 95% 75%, #adebdc, transparent 49%), #edeffc;
+  background-attachment: fixed;
+}
+.dark body {
+  --glass: #162643cf;
+  --rim: #ffffff2b;
+  --accent: #c3d2ff;
+  --tint: #a4bcff24;
+  background:
+    radial-gradient(ellipse at 0% 20%, #263c70, transparent 60%),
+    radial-gradient(ellipse at 100% 70%, #135451, transparent 40%), #0d162a;
+  background-attachment: fixed;
+}
+.ledger,
+.dark .ledger {
+  background: transparent;
+}
+.ledger :is(.card, .dock, header) {
+  background: var(--glass);
+  backdrop-filter: blur(24px) saturate(145%);
+  border: 1px solid var(--rim);
+  box-shadow:
+    0 10px 36px #1026530d,
+    inset 0 1px #ffffff50;
+}
+.ledger header,
+.ledger .dock {
+  backdrop-filter: blur(34px) saturate(170%);
+}
+.balance {
+  position: relative;
+  overflow: hidden;
+}
+.balance:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    #ffffff19 50%,
+    transparent 70%
+  );
+  transform: translateX(-110%);
+  animation: light 1.3s 0.25s;
+}
+@keyframes light {
+  to {
+    transform: translateX(110%);
+  }
+}
+.ledger :is(button, a, .card, svg) {
+  transition:
+    color 0.18s,
+    box-shadow 0.24s,
+    background-color 0.2s,
+    transform 0.22s;
+}
+.ledger :is(button, a):active {
+  transform: scale(0.97);
+}
+.entry {
+  max-width: 680px;
+  margin: 22px auto;
+  padding: clamp(16px, 4vw, 34px);
+  animation: lift 0.35s ease-out;
+}
+.entry form {
+  display: grid;
+  gap: 15px;
+  margin: 18px 0;
+}
+.entry :is(input, select) {
+  border-radius: 12px;
+  border: 1px solid #8190b468;
+  min-width: 0;
+  max-width: 100%;
+  padding: 12px;
+  background: var(--glass);
+  font-size: 16px;
+  font-weight: 400;
+}
+.entry label {
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 0;
+}
+.entry label > * {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+.entry :is(.switch, .choices, .pair, .money, .saved),
+.entry button,
+.entry > a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.entry :is(.choices, .saved) {
+  flex-wrap: wrap;
+}
+.entry .switch {
+  border-radius: 18px;
+  padding: 5px;
+  background: var(--tint);
+  margin-bottom: 14px;
+}
+.entry .switch button,
+.entry .pair label {
+  flex: 1;
+}
+.entry button,
+.entry > a {
+  min-height: 44px;
+  padding: 8px 13px;
+  justify-content: center;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.choices button,
+.money button {
+  background: var(--tint);
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.entry button[aria-pressed='true'],
+.entry .save {
+  background: #253da4;
+  color: white;
+  box-shadow: 0 6px 14px #20379426;
+}
+.entry .money,
+.money #money {
+  font-size: 36px;
+  font-weight: bold;
+  color: var(--accent);
+}
+.money #money {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 0;
+}
+.entry .save {
+  min-height: 54px;
+  font-size: 17px;
+}
+.entry > a {
+  color: var(--accent);
+}
+.saved {
+  animation: lift 0.25s ease-out;
+  background: #bef8d9;
+  color: #14482e;
+  padding: 8px 14px;
+  border-radius: 14px;
+  margin-bottom: 15px;
+}
+.saved button {
+  margin-left: auto;
+  text-decoration: underline;
+}
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@media (hover: hover) {
+  .ledger a.card:hover,
+  .ledger button:enabled:hover,
+  .dock a:hover svg {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px #253b8124;
+  }
+  .ledger a.card:hover svg {
+    transform: scale(1.15) rotate(-7deg);
+  }
+  .entry button:hover {
+    filter: brightness(0.94);
+  }
+  .balance:hover:after {
+    animation: light 1.1s reverse;
+  }
+}
+@media (max-width: 720px) {
+  .entry {
+    margin: 15px 12px;
+  }
+  .entry button {
+    padding: 8px 10px;
+  }
+  .entry .choices {
+    gap: 6px;
+  }
+  .entry .pair {
+    align-items: start;
+  }
+  .entry .choices input {
+    flex: 1 1 140px;
+  }
+  .ledger header,
+  .ledger .dock {
+    background: color-mix(in srgb, var(--glass) 93%, #889bc7);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entry,
+  .saved,
+  .balance:after,
+  .balance:hover:after {
+    animation: none;
+  }
+}
+.entry form {
+  grid-template-columns: minmax(0, 1fr);
+}
+.entry form > *,
+.entry .money #money {
+  min-width: 0;
+}
+.entry .money #money {
+  width: 0;
+}
+.entry .choices button {
+  max-width: 100%;
+}
+.entry .saved {
+  overflow-wrap: anywhere;
+}
+.entry .choices input[type='date'] {
+  min-width: 145px;
+}
+.entry select {
+  width: 100%;
+}

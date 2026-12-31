@@ -1,3 +1,4 @@
+import QuickEntry from './pages/QuickEntry';
 import React, { useEffect, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
@@ -26,14 +27,13 @@ function App() {
   useEffect(() => {
     // Initialize theme
     initTheme();
-    
+
     // Check if this is the first visit
     const hasVisitedBefore = localStorage.getItem('hasVisitedBefore');
     if (!hasVisitedBefore) {
       setIsFirstVisit(true);
       localStorage.setItem('hasVisitedBefore', 'true');
     }
-    
   }, [initTheme]);
 
   // Apply theme class to document
@@ -48,10 +48,11 @@ function App() {
   // Display a message about PWA functionality on StackBlitz
   useEffect(() => {
     if (window.location.hostname.includes('stackblitz')) {
-      console.log('Note: PWA functionality is limited on StackBlitz. For full PWA features, deploy to a production environment.');
+      console.log(
+        'Note: PWA functionality is limited on StackBlitz. For full PWA features, deploy to a production environment.',
+      );
     }
   }, []);
-
 
   if (isFirstVisit) {
     return <Onboarding onComplete={() => setIsFirstVisit(false)} />;
@@ -64,16 +65,20 @@ function App() {
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Dashboard />} />
-          <Route path="/add" element={<AddExpense />} />
+          <Route path="/add" element={<QuickEntry />} />
+          <Route path="/add/details" element={<AddExpense />} />
           <Route path="/expenses" element={<ExpenseList />} />
           <Route path="/analytics" element={<Analytics />} />
           <Route path="/budget" element={<Budget />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/profile" element={<Profile />} />
-          <Route path="/onboarding" element={<Onboarding onComplete={() => setIsFirstVisit(false)} />} />
+          <Route
+            path="/onboarding"
+            element={<Onboarding onComplete={() => setIsFirstVisit(false)} />}
+          />
         </Routes>
       </AnimatePresence>
-      
+
       {showBottomNav && <BottomNavigation />}
     </div>
   );

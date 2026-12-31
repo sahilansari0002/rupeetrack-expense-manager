@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 import { format } from 'date-fns';
-import { Camera, Mic, Check } from 'lucide-react';
+import { Mic, Check } from 'lucide-react';
 
 import Header from '../components/Header';
 import VoiceInput from '../components/VoiceInput';
@@ -27,8 +27,8 @@ const AddExpense: React.FC = () => {
   const [showVoiceInput, setShowVoiceInput] = useState(false);
   const [tags, setTags] = useState<string[]>([]);
   const [tagInput, setTagInput] = useState('');
-  
-  const initialValues = {
+
+  const [initialValues, setInitialValues] = useState({
     amount: '',
     description: '',
     category: '',
@@ -36,8 +36,8 @@ const AddExpense: React.FC = () => {
     paymentMethod: 'upi',
     isRecurring: false,
     tags: [],
-  };
-  
+  });
+
   const handleSubmit = (values: any, { resetForm }: any) => {
     addExpense({
       amount: Number(values.amount),
@@ -48,31 +48,40 @@ const AddExpense: React.FC = () => {
       isRecurring: values.isRecurring,
       tags: tags,
     });
-    
+
     resetForm();
     setTags([]);
   };
-  
+
   const handleAddTag = () => {
     if (tagInput.trim() && !tags.includes(tagInput.trim())) {
       setTags([...tags, tagInput.trim()]);
       setTagInput('');
     }
   };
-  
+
   const handleRemoveTag = (tagToRemove: string) => {
-    setTags(tags.filter(tag => tag !== tagToRemove));
+    setTags(tags.filter((tag) => tag !== tagToRemove));
   };
-  
-  const handleVoiceResult = (result: { amount?: number; description?: string; category?: string }) => {
-    // This will be used to update the form with voice input results
+
+  const handleVoiceResult = (result: {
+    amount?: number;
+    description?: string;
+    category?: string;
+  }) => {
+    setInitialValues((old) => ({
+      ...old,
+      amount: result.amount ? String(result.amount) : old.amount,
+      description: result.description || old.description,
+      category: result.category || old.category,
+    }));
     setShowVoiceInput(false);
   };
-  
+
   return (
     <div className="pb-20">
       <Header title="Add Expense" showBack={true} />
-      
+
       <div className="px-4 py-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -81,7 +90,9 @@ const AddExpense: React.FC = () => {
         >
           {showVoiceInput ? (
             <div className="py-8">
-              <h2 className="text-lg font-semibold text-center mb-6">Voice Input</h2>
+              <h2 className="text-lg font-semibold text-center mb-6">
+                Voice Input
+              </h2>
               <VoiceInput onResult={handleVoiceResult} />
               <button
                 onClick={() => setShowVoiceInput(false)}
@@ -100,25 +111,25 @@ const AddExpense: React.FC = () => {
                 <Form className="space-y-4">
                   <div className="flex justify-between items-center mb-4">
                     <h2 className="text-lg font-semibold">New Expense</h2>
-                    
+
                     <div className="flex space-x-2">
                       <button
                         type="button"
-                        onClick={() => setShowVoiceInput(true)}
+                        aria-label="Voice entry"
+                        onClick={() => {
+                          setInitialValues(values);
+                          setShowVoiceInput(true);
+                        }}
                         className="p-2 bg-primary-100 dark:bg-primary-900 rounded-full"
                       >
-                        <Mic size={20} className="text-primary-600 dark:text-primary-400" />
-                      </button>
-                      
-                      <button
-                        type="button"
-                        className="p-2 bg-primary-100 dark:bg-primary-900 rounded-full"
-                      >
-                        <Camera size={20} className="text-primary-600 dark:text-primary-400" />
+                        <Mic
+                          size={20}
+                          className="text-primary-600 dark:text-primary-400"
+                        />
                       </button>
                     </div>
                   </div>
-                  
+
                   <div>
                     <label htmlFor="amount" className="label">
                       Amount (₹)
@@ -136,7 +147,7 @@ const AddExpense: React.FC = () => {
                       className="text-danger-500 text-xs mt-1"
                     />
                   </div>
-                  
+
                   <div>
                     <label htmlFor="description" className="label">
                       Description
@@ -154,7 +165,7 @@ const AddExpense: React.FC = () => {
                       className="text-danger-500 text-xs mt-1"
                     />
                   </div>
-                  
+
                   <div>
                     <label htmlFor="category" className="label">
                       Category
@@ -178,7 +189,7 @@ const AddExpense: React.FC = () => {
                       className="text-danger-500 text-xs mt-1"
                     />
                   </div>
-                  
+
                   <div>
                     <label htmlFor="date" className="label">
                       Date
@@ -195,7 +206,7 @@ const AddExpense: React.FC = () => {
                       className="text-danger-500 text-xs mt-1"
                     />
                   </div>
-                  
+
                   <div>
                     <label htmlFor="paymentMethod" className="label">
                       Payment Method
@@ -218,7 +229,7 @@ const AddExpense: React.FC = () => {
                       className="text-danger-500 text-xs mt-1"
                     />
                   </div>
-                  
+
                   <div className="flex items-center">
                     <Field
                       id="isRecurring"
@@ -226,11 +237,14 @@ const AddExpense: React.FC = () => {
                       type="checkbox"
                       className="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded"
                     />
-                    <label htmlFor="isRecurring" className="ml-2 block text-sm text-gray-700 dark:text-gray-300">
+                    <label
+                      htmlFor="isRecurring"
+                      className="ml-2 block text-sm text-gray-700 dark:text-gray-300"
+                    >
                       This is a recurring expense
                     </label>
                   </div>
-                  
+
                   <div>
                     <label className="label">Tags</label>
                     <div className="flex items-center">
@@ -255,7 +269,7 @@ const AddExpense: React.FC = () => {
                         Add
                       </button>
                     </div>
-                    
+
                     {tags.length > 0 && (
                       <div className="flex flex-wrap gap-2 mt-2">
                         {tags.map((tag) => (
@@ -276,7 +290,7 @@ const AddExpense: React.FC = () => {
                       </div>
                     )}
                   </div>
-                  
+
                   <button
                     type="submit"
                     className="btn-primary w-full flex items-center justify-center"
