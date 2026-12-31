@@ -1,52 +1,25 @@
-<a href="https://github.com/sahilansari0002/Rupee"><img src="docs/readme-hero.svg" width="100%" alt="Rupee — A budget and spending tracker — set a budget and track where the money goes."></a>
+<a name="overview"></a>
+<img src="docs/readme-hero.svg" width="100%" alt="Rupee · Personal finance · React · TypeScript · Vite">
 
-<p align="center">
-  <a href="https://rupeestrackerbysahilansari.netlify.app"><strong>Open live site ↗</strong></a>
-</p>
+<p align="center"><a href="https://rupeestrackerbysahilansari.netlify.app"><strong>Live demo ↗</strong></a> &nbsp; ✦ &nbsp; <a href="https://sahil-ali-java-portfolio.compassionatehorn32.chatgpt.site"><strong>Portfolio ↗</strong></a> &nbsp; ✦ &nbsp; <a href="https://www.linkedin.com/in/sahilansari0002/"><strong>LinkedIn ↗</strong></a></p>
 
-<p align="center">
-  <a href="#about">About</a> &nbsp; ✦ &nbsp;
-  <a href="#inside">Inside the project</a> &nbsp; ✦ &nbsp;
-  <a href="#setup">Local setup</a> &nbsp; ✦ &nbsp;
-  <a href="https://www.linkedin.com/in/sahilansari0002/">LinkedIn ↗</a>
-</p>
+**Rupee** · Record income and expenses, set a budget and follow progress toward savings goals. The dashboard and analytics share the same expense store.
 
-<a name="about"></a>
+| Explore | What to look for |
+| :--- | :--- |
+| [`expenseStore.ts`](src/store/expenseStore.ts) | Trace a transaction into the budget state. |
+| [`exportData.ts`](src/utils/exportData.ts) | Inspect the export logic. |
+| [`predictions.ts`](src/utils/predictions.ts) | See how spending estimates are calculated. |
 
-## 01. About
-
-**Rupee** — A budget and spending tracker — set a budget and track where the money goes.
-
-Built and maintained by [Sahil Ali](https://github.com/sahilansari0002), Full Stack Java Developer (Java · Spring Boot · React.js · PostgreSQL), open to work in India, the UAE and remote.
-
-<a name="inside"></a>
-
-## 02. Inside the project
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Vite-0b100e?style=for-the-badge&logoColor=c6f24e" alt="Vite"> <img src="https://img.shields.io/badge/React-0b100e?style=for-the-badge&logoColor=c6f24e" alt="React"> <img src="https://img.shields.io/badge/TypeScript-0b100e?style=for-the-badge&logoColor=c6f24e" alt="TypeScript"> <img src="https://img.shields.io/badge/Tailwind_CSS-0b100e?style=for-the-badge&logoColor=c6f24e" alt="Tailwind CSS">
-</p>
-
-- **Repository:** [Rupee](https://github.com/sahilansari0002/Rupee)
-- **Tech stack:** Vite, React, TypeScript, Tailwind CSS
-- **Live site:** [https://rupeestrackerbysahilansari.netlify.app](https://rupeestrackerbysahilansari.netlify.app)
-
-<a name="setup"></a>
-
-## 03. Run locally
+## Run locally
 
 ```sh
 git clone https://github.com/sahilansari0002/Rupee.git
 cd Rupee
-npm install
+npm ci
 npm run dev
 ```
 
+Open the local URL printed by the development server. Use `npm run build` for a production build.
 
-<a href="https://www.linkedin.com/in/sahilansari0002/"><img src="docs/readme-connect.svg" width="100%" alt="Let's connect on LinkedIn"></a>
-
-<p align="center">
-  <a href="https://github.com/sahilansari0002">Sahil Ali on GitHub</a> &nbsp; ✦ &nbsp;
-  <a href="https://sahilportfolios.netlify.app/">Portfolio</a> &nbsp; ✦ &nbsp;
-  <a href="#about">Back to top ↑</a>
-</p>
+<a href="https://www.linkedin.com/in/sahilansari0002/"><img src="docs/readme-connect.svg" width="100%" alt="Connect with Sahil Ali on LinkedIn"></a>
